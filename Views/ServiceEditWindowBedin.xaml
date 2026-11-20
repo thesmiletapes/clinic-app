@@ -1,0 +1,50 @@
+<Window x:Class="ClinicApp.Bedin.WPF.Views.ServiceEditWindowBedin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ServiceEditWindowBedin" Height="640" Width="440"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,24,30,24">
+            <TextBlock x:Name="HeaderText" Text="Новая услуга" FontFamily="Montserrat"
+                       FontSize="24" FontWeight="Bold" Foreground="#144E88"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="Название" FontFamily="Montserrat" FontSize="13"
+                       FontWeight="SemiBold" Foreground="#144E88"/>
+            <TextBox x:Name="NameBox" FontFamily="Montserrat" FontSize="14"
+                     Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
+                     BorderThickness="1.5"/>
+
+            <TextBlock Text="Цена" FontFamily="Montserrat" FontSize="13"
+                       FontWeight="SemiBold" Foreground="#144E88"/>
+            <TextBox x:Name="PriceBox" FontFamily="Montserrat" FontSize="14"
+                     Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
+                     BorderThickness="1.5"/>
+
+            <TextBlock Text="Описание" FontFamily="Montserrat" FontSize="13"
+                       FontWeight="SemiBold" Foreground="#144E88"/>
+            <TextBox x:Name="DescBox" FontFamily="Montserrat" FontSize="14"
+                     Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
+                     BorderThickness="1.5" Height="65" TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"/>
+
+            <TextBlock Text="Длительность (мин)" FontFamily="Montserrat" FontSize="13"
+                       FontWeight="SemiBold" Foreground="#144E88"/>
+            <TextBox x:Name="DurationBox" FontFamily="Montserrat" FontSize="14"
+                     Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
+                     BorderThickness="1.5"/>
+
+            <TextBlock Text="Путь к фото" FontFamily="Montserrat" FontSize="13"
+                       FontWeight="SemiBold" Foreground="#144E88"/>
+            <TextBox x:Name="PhotoBox" FontFamily="Montserrat" FontSize="14"
+                     Padding="8,6" Margin="0,4,0,24" BorderBrush="#BEDAF4"
+                     BorderThickness="1.5"/>
+
+            <Button Content="Сохранить" Click="Save_Click"
+                    Style="{StaticResource PrimaryButton}"
+                    Padding="28,10" FontSize="16" FontWeight="Bold"
+                    HorizontalAlignment="Left"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

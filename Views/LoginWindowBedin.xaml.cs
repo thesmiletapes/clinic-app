@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using ClinicApp.Bedin.WPF.Services;
 
 namespace ClinicApp.Bedin.WPF.Views;
@@ -22,6 +22,7 @@ public partial class LoginWindowBedin : Window
 
         if (user != null)
         {
+            App.CurrentUser = user;
             var main = new MainWindowBedin(user);
             main.Show();
             Close();

@@ -1,14 +1,10 @@
-﻿using System.Configuration;
-using System.Data;
 using System.Windows;
+using ClinicApp.Bedin.WPF.Models;
 
-namespace ClinicApp.Bedin.WPF
+namespace ClinicApp.Bedin.WPF;
+
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
-    {
-    }
-
+    // Текущий вошедший пользователь; устанавливается при логине
+    public static User? CurrentUser { get; set; }
 }
