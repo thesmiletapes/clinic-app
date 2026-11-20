@@ -1,0 +1,32 @@
+﻿<Window x:Class="ClinicApp.Bedin.WPF.Views.LoginWindowBedin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход в систему" Height="550" Width="400"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF">
+
+    <StackPanel VerticalAlignment="Center" Margin="40">
+
+        <TextBlock Text="Вход в клинику" FontFamily="Montserrat" 
+                   FontSize="28" FontWeight="Bold" Foreground="#144E88" 
+                   HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+        <TextBlock Text="Логин" FontFamily="Montserrat" FontSize="14" Foreground="#1F1F1F"/>
+        <TextBox x:Name="LoginTextBox" FontFamily="Montserrat" FontSize="16" 
+                 Padding="8" Margin="0,5,0,15" BorderBrush="#BEDAF4" BorderThickness="2"/>
+
+        <TextBlock Text="Пароль" FontFamily="Montserrat" FontSize="14" Foreground="#1F1F1F"/>
+        <PasswordBox x:Name="PasswordBox" FontFamily="Montserrat" FontSize="16" 
+                     Padding="8" Margin="0,5,0,25" BorderBrush="#BEDAF4" BorderThickness="2"/>
+
+        <Button Content="Войти" Click="LoginButton_Click"
+                Style="{StaticResource RoundedButton}"/>
+
+        <TextBlock x:Name="ErrorText" Text="" FontFamily="Montserrat" 
+                   FontSize="14" Foreground="Red" 
+                   HorizontalAlignment="Center" Margin="0,15,0,0"/>
+
+        <Button Content="Нет аккаунта? Зарегистрироваться" Click="GoToRegister_Click"
+                FontFamily="Montserrat" FontSize="12" Background="Transparent" 
+                Foreground="#144E88" BorderThickness="0" Margin="0,20,0,0" Cursor="Hand"/>
+    </StackPanel>
+</Window>

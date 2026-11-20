@@ -1,0 +1,7 @@
+.env
+.env.local
+stuff/
+bin/
+obj/
+.vs/
+*.user
