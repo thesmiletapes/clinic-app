@@ -1,4 +1,3 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using ClinicApp.Bedin.WPF.Services;
@@ -34,7 +33,7 @@ public partial class ServiceDetailsWindowBedin : Window
         }
         catch
         {
-            // shortcut: silently keep default placeholder if image fails to load, upgrade to placeholder asset later
+            // сокращение: при сбое загрузки изображения тихо оставляем стандартный плейсхолдер; позже заменим его на полноценный ресурс-плейсхолдер
         }
     }
 

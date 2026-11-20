@@ -28,13 +28,13 @@
                                FontSize="13" Foreground="#BEDAF4"
                                TextWrapping="Wrap" Margin="8,0,0,25"/>
 
-                    <!-- Навигационные кнопки -->
+                    <!-- Навигация -->
                     <Button Content="🏠  Главная" Style="{StaticResource NavButton}"
                             Click="NavHome_Click" Margin="0,0,0,6"/>
                     <Button Content="📋  Мои записи" Style="{StaticResource NavButton}"
                             Click="NavAppointments_Click" Margin="0,0,0,6"/>
 
-                    <!-- Кнопки админа — видны только role=admin -->
+                    <!-- Кнопки админа -->
                     <Button x:Name="AdminServicesButton" Content="⚙  Услуги (Адм.)"
                             Style="{StaticResource NavButton}" Click="AdminServices_Click"
                             Margin="0,0,0,6" Visibility="Collapsed"/>
@@ -43,20 +43,18 @@
                             Margin="0,0,0,6" Visibility="Collapsed"/>
                 </StackPanel>
 
-                <!-- Row 1: пустое пространство, прижимающее нижнюю кнопку -->
-
-                <!-- Кнопка Выйти прижата к низу боковой панели -->
+                <!-- Кнопка "Выйти" -->
                 <Button Grid.Row="2" Content="Выйти" Click="Logout_Click"
                         Style="{StaticResource RoundedButton}"
                         HorizontalAlignment="Stretch" Height="42" Padding="0"/>
             </Grid>
         </Border>
 
-        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <!-- КОНТЕНТ -->
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="30">
 
-                <!-- Баннер «Ближайшая запись» -->
+                <!-- Баннер "Ближайшая запись" -->
                 <Border Background="#BEDAF4" CornerRadius="12" Padding="20"
                         Margin="0,0,0,25">
                     <StackPanel>
@@ -67,11 +65,10 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Заголовок каталога -->
+                <!-- Услуги -->
                 <TextBlock Text="Наши услуги" FontFamily="Montserrat" FontSize="26"
                            FontWeight="Bold" Foreground="#144E88" Margin="0,0,0,20"/>
 
-                <!-- Каталог услуг: карточки динамически растягиваются на всю ширину -->
                 <ItemsControl x:Name="ServicesPanel">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -99,7 +96,7 @@
                                         </Image>
                                     </Border>
 
-                                    <!-- Информация об услуге -->
+                                    <!-- Инфо об услуге -->
                                     <StackPanel Grid.Column="1" Margin="20,0,20,0" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Name}" FontFamily="Montserrat"
                                                    FontSize="17" FontWeight="Bold" Foreground="#144E88"
@@ -116,7 +113,7 @@
                                         </StackPanel>
                                     </StackPanel>
 
-                                    <!-- Цена и кнопка Подробнее -->
+                                    <!-- Цена и кнопка "Подробнее" -->
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="130">
                                         <TextBlock FontFamily="Montserrat" FontSize="20" FontWeight="Bold"
                                                    Foreground="#FF6E00" HorizontalAlignment="Right">

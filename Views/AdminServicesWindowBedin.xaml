@@ -15,13 +15,13 @@
         <TextBlock Grid.Row="0" Text="Управление услугами" FontFamily="Montserrat" FontSize="28"
                    FontWeight="Bold" Foreground="#144E88" Margin="0,0,0,15"/>
 
-        <!-- Кнопка добавления -->
+        <!-- Кнопка "Добавить услугу" -->
         <Button Grid.Row="1" Content="+ Добавить услугу" Click="Add_Click"
                 Style="{StaticResource RoundedButton}"
                 Margin="0,0,0,18" HorizontalAlignment="Left"
                 Padding="18,9" FontSize="14"/>
 
-        <!-- Контейнер таблицы с закруглением и тенью -->
+        <!-- Таблица -->
         <Border Grid.Row="2" Background="White" CornerRadius="12" ClipToBounds="True">
             <Border.Effect>
                 <DropShadowEffect Color="#BEDAF4" BlurRadius="14" ShadowDepth="3" Opacity="0.5"/>
