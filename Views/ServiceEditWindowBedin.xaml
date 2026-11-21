@@ -11,32 +11,32 @@
                        Margin="0,0,0,20"/>
 
             <TextBlock Text="Название" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="NameBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Цена" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="PriceBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Описание" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="DescBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5" Height="65" TextWrapping="Wrap"
                      VerticalContentAlignment="Top"/>
 
             <TextBlock Text="Длительность (мин)" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="DurationBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Путь к фото" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="PhotoBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,24" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>

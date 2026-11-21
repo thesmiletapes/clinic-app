@@ -31,7 +31,9 @@
                     <!-- Навигация -->
                     <Button Content="🏠  Главная" Style="{StaticResource NavButton}"
                             Click="NavHome_Click" Margin="0,0,0,6"/>
-                    <Button Content="📋  Мои записи" Style="{StaticResource NavButton}"
+                    <Button Content="👨‍⚕️  Врачи клиники" Style="{StaticResource NavButton}"
+                            Click="NavDoctors_Click" Margin="0,0,0,6"/>
+                    <Button Content="📋  История приёмов" Style="{StaticResource NavButton}"
                             Click="NavAppointments_Click" Margin="0,0,0,6"/>
 
                     <!-- Кнопки админа -->
@@ -58,10 +60,10 @@
                 <Border Background="#BEDAF4" CornerRadius="12" Padding="20"
                         Margin="0,0,0,25">
                     <StackPanel>
-                        <TextBlock Text="📅  Ближайшая запись" FontFamily="Montserrat"
+                        <TextBlock Text="📅  Последняя / Ближайшая запись" FontFamily="Montserrat"
                                    FontSize="15" FontWeight="Bold" Foreground="#144E88"/>
-                        <TextBlock Text="Пока нет записей" FontFamily="Montserrat"
-                                   FontSize="17" Foreground="#1F1F1F" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="TbNearestAppointment" Text="Пока нет записей" FontFamily="Montserrat"
+                                   FontSize="16" FontWeight="SemiBold" Foreground="#1F1F1F" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
@@ -117,7 +119,7 @@
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="130">
                                         <TextBlock FontFamily="Montserrat" FontSize="20" FontWeight="Bold"
                                                    Foreground="#FF6E00" HorizontalAlignment="Right">
-                                            <Run Text="{Binding Price}"/>
+                                            <Run Text="{Binding Price, StringFormat='{}{0:N0}'}"/>
                                             <Run Text=" ₽"/>
                                         </TextBlock>
                                         <Button Content="Подробнее" Click="Details_Click" Tag="{Binding Id}"

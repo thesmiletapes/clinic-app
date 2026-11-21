@@ -1,78 +1,165 @@
-# ClinicApp_Bedin
+# ClinicApp_Bedin - Автоматизированная информационная система клиники
 
-Учебный проект "Частная клиника". WPF + .NET 8 + PostgreSQL 18.
+Учебный проект разработки настольного программного модуля для частной медицинской клиники на платформе **WPF (.NET 8/10)** с реляционной базой данных **PostgreSQL 18**.
 
-## Стек
+* **Студент:** Бедин Владислав Алексеевич  
+* **Группа:** 3-ИСП-11-41  
+* **Преподаватель:** Смирнова Юлия Анатольевна  
+* **Дисциплина:** УП-11 (Учебная практика)  
 
-- C# / .NET 8 / WPF
-- PostgreSQL (Docker)
-- pgAdmin 4 (Docker)
-- Npgsql
+---
 
-## Требования
+## 🛠 Стек технологий
 
-- Windows 11
-- Docker Desktop
-- Visual Studio 2022 с workload ".NET desktop development"
+* **Язык программирования:** C# (версия 12 / .NET 8/10)
+* **Пользовательский интерфейс:** Windows Presentation Foundation (WPF, XAML)
+* **СУБД:** PostgreSQL 18 (развертывание через Docker Desktop)
+* **Провайдер данных:** `Npgsql`
+* **Инструмент администрирования БД:** pgAdmin 4 (в Docker)
+* **Шрифты и дизайн:** Семейство шрифтов **Montserrat**, цветовая палитра клиники:
+  * Основной фирменный: `#144E88` (глубокий синий)
+  * Дополнительный: `#BEDAF4` (светло-голубой)
+  * Акцентный: `#FF6E00` (яркий оранжевый)
+  * Фон интерфейса: `#F4F7FB` / `#FFFFFF`
 
-## Запуск БД
+---
 
-Из папки с `docker-compose.yml`:
+## 🌟 Индивидуальная "Изюминка" проекта
 
+В окне истории приемов (**`HistoryWindowBedin`**) реализован **интерактивный фильтр по годам** (`ComboBox`).
+* Выпадающий список формируется динамически на основе реальных дат приемов пациента из БД (`EXTRACT(YEAR FROM appointment_date)`).
+* **Выбранный год визуально подсвечивается акцентным цветом `#FF6E00`** и полужирным начертанием (Bold) через триггеры `ItemContainerStyle` и цвет ComboBox.
+* В коде проекта размещен обязательный комментарий:
+  ```csharp
+  // ИЗЮМИНКА: Фильтр по году (выпадающий список с подсветкой выбранного года цветом #FF6E00)
+  ```
+
+---
+
+## 🚀 Быстрый запуск
+
+### 1. Требования к окружению
+* ОС Windows 10/11
+* Docker Desktop (с поддержкой Linux-контейнеров)
+* Visual Studio 2022 (компоненты: "Разработка классических приложений .NET") или .NET SDK 8/10
+
+### 2. Запуск контейнеров БД и pgAdmin
+В корневой папке проекта выполните команду:
 ```bash
 docker compose up -d
 ```
 
-## pgAdmin
+Параметры сервисов (из файла `.env`):
+* **PostgreSQL:** `localhost:5432`
+  * База данных: `clinic_bedin`
+  * Пользователь: `clinic_admin_bedin`
+  * Пароль: `Kx7mR2vQ9pL4wN8tY3hF6zB1cJ5dS0gA`
+* **pgAdmin 4:** [http://localhost:5050](http://localhost:5050)
+  * Email: `admin@clinic-bedin.com`
+  * Пароль: `Tq5nW8jZ2bV7cR4mX9kL6dP1fH3sY0uN`
 
-- URL: <http://localhost:5050>
-- Логин: `admin@example.com` / `admin`
-- Подключение к серверу (Register → Server):
-  - Host: `postgres`
-  - Port: `5432`
-  - Username: `postgres`
-  - Password: `postgres`
-  - Maintenance DB: `clinic_bedin`
+### 3. Инициализация и наполнение БД
+Скрипты создания таблиц и моковых данных расположены в папке `Db/`:
+* `Db/create.sql` - создание 8 связанных таблиц с ограничениями целостности (`CASCADE`, `CHECK`, `UNIQUE`).
+* `Db/seed.sql` и `Db/mock_data.sql` - полное заполнение таблиц тестовыми данными, включая историю приемов за 2023, 2024, 2025 и 2026 годы для работы фильтра.
 
-## Строка подключения к БД
-
-```text
-Host=localhost;Port=5432;Database=clinic_bedin;Username=clinic_admin_bedin;Password=Kx7mR2vQ9pL4wN8tY3hF6zB1cJ5dS0gA
+При необходимости повторной накатки данных:
+```bash
+Get-Content Db\mock_data.sql | docker exec -i clinic_postgres_bedin psql -U clinic_admin_bedin -d clinic_bedin
 ```
 
-Хранится в `Data/Db.cs`.
+### 4. Запуск WPF-приложения
+1. Откройте решение `ClinicApp.Bedin.WPF.slnx` в Visual Studio 2022.
+2. Убедитесь, что конфигурация сборки - `Debug` или `Release`, платформа `Any CPU`.
+3. Нажмите `F5` для запуска.
+4. Приложение стартует с окна авторизации `LoginWindowBedin`.
 
-## Скрипты БД
+---
 
-- `db/create.sql` - создание 8 таблиц
-- `db/seed.sql` - тестовые данные (услуги, врачи, расписание, пользователи)
+## 🔑 Тестовые учетные записи
 
-## Тестовые аккаунты (пароли в открытом виде - учебный проект)
+> **Примечание:** В соответствии с требованиями учебной методички (День 2), пароли хранятся в открытом виде для упрощения демонстрации.
 
-| Логин | Пароль | Роль |
-| :--- | :--- | :--- |
-| `patient1` | `Patient123!` | `patient` |
-| `patient2` | `Patient123!` | `patient` |
-| `admin` | `Admin123!` | `admin` |
+| Логин | Пароль | Роль | ФИО / Описание |
+| :--- | :--- | :--- | :--- |
+| `patient1` | `Patient123!` | `patient` | Бедин Владислав Алексеевич (полная история 2023-2026) |
+| `patient2` | `Patient123!` | `patient` | Петрова Мария Сергеевна |
+| `admin` | `Admin123!` | `admin` | Администратор (доступ к редактированию каталогов) |
 
-## Структура проекта
+---
+
+## 📁 Структура проекта
 
 ```text
-Assets/Images/  фото услуг и врачей
-Data/Db.cs   подключение к PostgreSQL
-Models/    User
-Services/   AuthService
-Views/    LoginWindowBedin, RegisterWindowBedin, MainWindowBedin
-db/     create.sql, seed.sql
+ClinicApp.Bedin.WPF/
+  Assets/
+    Images/
+      Doctors/         # Фотографии врачей (ivanov_doctor.jpg, petrova_doctor.jpg и т.д.)
+      Services/        # Фотографии услуг (therapy.jpg, dentistry.jpg, cardiology.jpg и т.д.)
+  Data/
+    Db.cs              # Строка подключения и фабрика NpgsqlConnection
+  Db/
+    create.sql         # DDL-скрипт (8 таблиц, PK, FK, CHECK, UNIQUE)
+    seed.sql           # Базовые seed-данные системы
+    mock_data.sql      # Полный набор моковых записей, платежей и медкарт по годам
+  Models/
+    Doctor.cs          # Модель врача
+    HistoryItem.cs     # DTO для истории приемов (включая свойство Year)
+    Service.cs         # Модель медицинской услуги
+    User.cs            # Модель пользователя системы (роли patient/admin)
+  Services/
+    AppointmentService.cs # Создание записи, платежа и медкарты в единой транзакции
+    AuthService.cs     # Авторизация пользователей через БД
+    DoctorService.cs   # CRUD для врачей и привязка к услугам
+    HistoryService.cs  # Выборка истории (JOIN 4 таблиц) и уникальных годов
+    ServiceService.cs  # CRUD для услуг и фильтрация по врачам
+  Views/
+    AdminDoctorsWindowBedin.xaml    # Админ-панель: таблица врачей
+    AdminServicesWindowBedin.xaml   # Админ-панель: таблица услуг
+    BookingWindowBedin.xaml         # Окно записи на прием (врач, услуга, дата, время)
+    ConnectionTestWindowBedin.xaml  # Проверка подключения к БД (День 1)
+    DoctorEditWindowBedin.xaml      # Модальное окно добавления/редактирования врача
+    DoctorsWindowBedin.xaml         # Список врачей клиники с фото для пациентов
+    HistoryWindowBedin.xaml         # История приёмов с фильтром по годам (ИЗЮМИНКА)
+    LoginWindowBedin.xaml           # Окно входа в систему
+    MainWindowBedin.xaml            # Главное меню, каталог услуг, навигация, баннер записи
+    PaymentWindowBedin.xaml         # Заглушка оплаты банковской картой
+    RegisterWindowBedin.xaml        # Окно самостоятельной регистрации пациента
+    ServiceDetailsWindowBedin.xaml  # Детальная карточка услуги с кнопкой записи
+    ServiceEditWindowBedin.xaml     # Модальное окно добавления/редактирования услуги
+  App.xaml / App.xaml.cs # Глобальные стили, цвета, шаблоны кнопок и App.CurrentUser
+  docker-compose.yml     # Конфигурация контейнеров PostgreSQL и pgAdmin
+  README.md              # Финальная документация проекта
 ```
 
-## Что реализовано
+---
 
-- День 1: БД (8 таблиц), seed, тест подключения
-- День 2: модели, `AuthService`, окна авторизации и регистрации, главное окно с шапкой, валидация полей, единый стиль кнопок в `App.xaml`
+## 📋 Реализованный функционал по дням
 
-## Запуск приложения
+### День 1: База данных и инфраструктура
+- Развернут PostgreSQL 18 и pgAdmin 4 в изолированных Docker-контейнерах.
+- Спроектирована и создана реляционная схема из 8 таблиц: `users`, `services`, `doctors`, `doctor_services`, `schedules`, `appointments`, `payments`, `medical_records`.
+- Создан тестовый модуль проверки коннекта `ConnectionTestWindowBedin`.
 
-1. `docker compose up -d`
-2. Открыть `ClinicApp_Bedin.sln` в VS
-3. F5
+### День 2: Модели, сервисы и авторизация
+- Реализован централизованный класс доступа к данным `Db.cs`.
+- Разработан сервис аутентификации `AuthService`.
+- Созданы экраны входа (`LoginWindowBedin`) и регистрации (`RegisterWindowBedin`) с валидацией обязательных полей, формата email и длины пароля.
+- Реализована глобальная сессия вошедшего пользователя `App.CurrentUser`.
+
+### День 3: Каталог, роли и администрирование (CRUD)
+- Разработано главное окно `MainWindowBedin` с боковым меню, приветствием и баннером ближайшей записи.
+- Каталог услуг с отображением фотографий, описания, длительности и цен.
+- Модальное окно подробностей услуги `ServiceDetailsWindowBedin`.
+- Ролевая модель: элементы администратора (`AdminServicesButton`, `AdminDoctorsButton`) динамически отображаются только для пользователей с ролью `admin`.
+- Полноценный CRUD для администратора:
+  - Управление услугами (`AdminServicesWindowBedin`, `ServiceEditWindowBedin`).
+  - Управление штатом врачей (`AdminDoctorsWindowBedin`, `DoctorEditWindowBedin`).
+
+### День 4: Запись, оплата, история приемов и "Изюминка"
+- Окно витрины врачей (`DoctorsWindowBedin`) с круглыми фото, специализацией, стажем и кнопкой записи.
+- Окно бронирования приема (`BookingWindowBedin`) с выбором врача, профильных услуг, даты и времени.
+- Окно имитации оплаты банковской картой (`PaymentWindowBedin`).
+- Транзакционная запись в БД: при оплате создаются связанные строки в `appointments`, `payments` и `medical_records`.
+- Окно истории консультаций (`HistoryWindowBedin`) на основе комплексного SQL JOIN 4 таблиц.
+- **Индивидуальная изюминка:** Фильтрация приемов по году в ComboBox с динамической подгрузкой годов и фирменной подсветкой активного года `#FF6E00`.

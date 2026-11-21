@@ -1,16 +1,27 @@
+-- ============================================================
+-- Seed-данные для ClinicApp_Bedin (Дни 1-4)
+-- Заполнение всех 8 таблиц: пользователи, услуги, врачи,
+-- связи, расписание, приёмы (2023-2026), платежи и медкарты
+-- ============================================================
+
+-- 1. Пользователи (пароли в открытом виде согласно методичке)
 INSERT INTO users
     (last_name, first_name, middle_name, birth_date, phone, email,
      login, password_hash, role)
 VALUES
     ('Бедин','Владислав','Алексеевич','2005-01-01','+79001112233',
-     'patient1@clinic.ru','patient1','$2a$11$SsyKLJ/diN.nR.W0Z8XyWefVWMDtUekEXPXHVKj/c3h8xXESuQHme','patient'),
+     'patient1@clinic.ru','patient1','Patient123!','patient'),
 
     ('Петрова','Мария','Сергеевна','1990-07-22','+79004445566',
-     'patient2@clinic.ru','patient2','$2a$11$SsyKLJ/diN.nR.W0Z8XyWefVWMDtUekEXPXHVKj/c3h8xXESuQHme','patient'),
+     'patient2@clinic.ru','patient2','Patient123!','patient'),
 
     ('Админ','Админ','Админович',NULL,NULL,
-     'admin@clinic.ru','admin','$2a1111J/Xb9lu17F0y3gq5.scGreZZ7i87m2rXdH3ShhcwgfO15cl8fcl8S','admin');
+     'admin@clinic.ru','admin','Admin123!','admin')
+ON CONFLICT (login) DO UPDATE 
+SET password_hash = EXCLUDED.password_hash,
+    role = EXCLUDED.role;
 
+-- 2. Услуги
 INSERT INTO services (name, category, description, price, duration_min, photo_path)
 VALUES
     ('Терапия','Терапевтические услуги','Первичный приём терапевта, осмотр, консультация',
@@ -26,8 +37,10 @@ VALUES
      2000.00, 60, 'Assets/Images/Services/massage.jpg'),
 
     ('Анализы крови','Лаборатория','Общий анализ крови, биохимия',
-     800.00, 15, 'Assets/Images/Services/analysis.jpg');
+     800.00, 15, 'Assets/Images/Services/analysis.jpg')
+ON CONFLICT DO NOTHING;
 
+-- 3. Врачи
 INSERT INTO doctors
     (last_name, first_name, middle_name, specialty, qualification,
      experience_years, description, photo_path)
@@ -46,15 +59,19 @@ VALUES
 
     ('Кузнецова','Елена','Владимировна','Массажист','Специалист по лечебному массажу',
      10, 'Мастер лечебного и расслабляющего массажа',
-     'Assets/Images/Doctors/kuznetsova_doctor.jpg');
+     'Assets/Images/Doctors/kuznetsova_doctor.jpg')
+ON CONFLICT DO NOTHING;
 
+-- 4. Связи врач-услуга
 INSERT INTO doctor_services (doctor_id, service_id) VALUES
     (1,1),
     (1,5),
     (2,2),
     (3,3),
-    (4,4);
+    (4,4)
+ON CONFLICT DO NOTHING;
 
+-- 5. Расписание
 INSERT INTO schedules (doctor_id, work_date, work_time, is_available)
 VALUES
     (1, CURRENT_DATE + 1, '09:00', TRUE),
@@ -63,4 +80,50 @@ VALUES
     (3, CURRENT_DATE + 2, '14:00', TRUE),
     (4, CURRENT_DATE + 3, '15:00', TRUE),
     (2, CURRENT_DATE + 3, '16:00', TRUE),
-    (3, CURRENT_DATE + 4, '10:00', TRUE);
+    (3, CURRENT_DATE + 4, '10:00', TRUE)
+ON CONFLICT DO NOTHING;
+
+-- 6. Записи на прием (appointments) — по годам для изюминки
+DELETE FROM medical_records;
+DELETE FROM payments;
+DELETE FROM appointments;
+
+INSERT INTO appointments (id, patient_id, doctor_id, service_id, appointment_date, status, total_amount, is_paid)
+VALUES
+    (1, 1, 1, 1, '2023-04-12 10:00:00', 'completed', 1500.00, true),
+    (2, 1, 3, 3, '2023-10-05 14:30:00', 'completed', 2500.00, true),
+    (3, 1, 2, 2, '2024-02-18 11:00:00', 'completed', 3000.00, true),
+    (4, 1, 4, 4, '2024-06-22 16:00:00', 'completed', 2000.00, true),
+    (5, 1, 1, 5, '2024-11-15 09:15:00', 'completed', 800.00, true),
+    (6, 1, 3, 3, '2025-03-10 12:00:00', 'completed', 2500.00, true),
+    (7, 1, 1, 1, '2025-09-08 15:00:00', 'completed', 1500.00, true),
+    (8, 1, 2, 2, '2026-01-20 10:30:00', 'paid', 3000.00, true),
+    (9, 2, 1, 1, '2024-05-10 11:00:00', 'completed', 1500.00, true);
+
+SELECT setval('appointments_id_seq', (SELECT MAX(id) FROM appointments));
+
+-- 7. Платежи (payments)
+INSERT INTO payments (appointment_id, amount, paid_at, status, transaction_id)
+VALUES
+    (1, 1500.00, '2023-04-12 09:50:00', 'success', 'TRX-2023-0412-101'),
+    (2, 2500.00, '2023-10-05 14:15:00', 'success', 'TRX-2023-1005-204'),
+    (3, 3000.00, '2024-02-18 10:45:00', 'success', 'TRX-2024-0218-309'),
+    (4, 2000.00, '2024-06-22 15:50:00', 'success', 'TRX-2024-0622-412'),
+    (5, 800.00,  '2024-11-15 09:00:00', 'success', 'TRX-2024-1115-515'),
+    (6, 2500.00, '2025-03-10 11:40:00', 'success', 'TRX-2025-0310-618'),
+    (7, 1500.00, '2025-09-08 14:50:00', 'success', 'TRX-2025-0908-721'),
+    (8, 3000.00, '2026-01-20 10:15:00', 'success', 'TRX-2026-0120-824'),
+    (9, 1500.00, '2024-05-10 10:55:00', 'success', 'TRX-2024-0510-901');
+
+-- 8. Медицинские карты (medical_records)
+INSERT INTO medical_records (appointment_id, diagnosis, conclusion, recommendations, created_at)
+VALUES
+    (1, 'ОРВИ легкого течения', 'Острое респираторное заболевание в стадии разрешения. Горло спокойное.', 'Обильное теплое питье, витамин С 500 мг 1 раз в день, покой 3 дня.', '2023-04-12 10:30:00'),
+    (2, 'Нейроциркуляторная дистония', 'Пульс 72 уд/мин, АД 120/80 мм рт. ст. Тоны сердца ясные, ритмичные. ЭКГ без патологии.', 'Ограничить кофеин, умеренная аэробная нагрузка, контроль сна 8 ч.', '2023-10-05 15:00:00'),
+    (3, 'Зубной камень, начальный гингивит', 'Проведена профессиональная ультразвуковая чистка зубного ряда и полировка.', 'Использовать зубную нить, мягкую щетку, полоскание хлоргексидином 0.05% 5 дней.', '2024-02-18 11:55:00'),
+    (4, 'Миофасциальный синдром шейно-грудного отдела', 'Гипертонус паравертебральных мышц. Ограничения подвижности нет.', 'Курс лечебного массажа 5 сеансов, гимнастика для шейного отдела по утрам.', '2024-06-22 17:00:00'),
+    (5, 'Клинически здоров', 'Общий анализ крови и биохимия в пределах референсных значений.', 'Продолжить сбалансированное питание, повторный скрининг через 12 месяцев.', '2024-11-15 09:45:00'),
+    (6, 'Синусовая тахикардия на фоне переутомления', 'ЭКГ ритм синусовый, признаков ишемии нет. Сердечный ритм стабильный.', 'Магний В6 курс 1 месяц, прогулки на свежем воздухе перед сном.', '2025-03-10 12:45:00'),
+    (7, 'Острый фарингит', 'Гиперемия задней стенки глотки. Лимфоузлы не увеличены.', 'Спрей мирамистин 3 раза в день, теплое питье, рассасывающие пастилки.', '2025-09-08 15:30:00'),
+    (8, 'Профилактический осмотр', 'Кариозных полостей не обнаружено. Состояние эмали удовлетворительное.', 'Плановый осмотр через 6 месяцев, поддержание гигиены полости рта.', '2026-01-20 11:00:00'),
+    (9, 'Сезонный ринит', 'Слизистая носа умеренно отечна. Дыхание свободное.', 'Промывание морской водой, антигистаминные препараты при симптомах.', '2024-05-10 11:30:00');

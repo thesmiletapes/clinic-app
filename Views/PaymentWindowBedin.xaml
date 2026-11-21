@@ -1,0 +1,94 @@
+<Window x:Class="ClinicApp.Bedin.WPF.Views.PaymentWindowBedin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PaymentWindowBedin" Height="520" Width="480"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF" ResizeMode="NoResize">
+
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="💳 Оплата услуги" FontFamily="Montserrat"
+                       FontSize="26" FontWeight="Bold" Foreground="#144E88"/>
+            <TextBlock Text="Безопасный учебный платёжный шлюз" FontFamily="Montserrat"
+                       FontSize="13" Foreground="#6B7280" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Сводка по заказу -->
+        <Border Grid.Row="1" Background="#F4F7FB" CornerRadius="12" Padding="16" Margin="0,0,0,20">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <TextBlock Text="Услуга" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TbServiceName" Text="Название услуги" FontFamily="Montserrat"
+                               FontSize="14" FontWeight="SemiBold" Foreground="#144E88" HorizontalAlignment="Right"/>
+                </Grid>
+                <Grid Margin="0,0,0,6">
+                    <TextBlock Text="Врач" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TbDoctorName" Text="ФИО Врача" FontFamily="Montserrat"
+                               FontSize="13" Foreground="#1F1F1F" HorizontalAlignment="Right"/>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="Дата приёма" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TbDate" Text="01.01.2024" FontFamily="Montserrat"
+                               FontSize="13" Foreground="#1F1F1F" HorizontalAlignment="Right"/>
+                </Grid>
+                <Separator Background="#BEDAF4" Margin="0,0,0,10"/>
+                <Grid>
+                    <TextBlock Text="К оплате" FontFamily="Montserrat" FontSize="16" FontWeight="Bold" Foreground="#144E88" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TbPrice" Text="0 ₽" FontFamily="Montserrat"
+                               FontSize="22" FontWeight="Bold" Foreground="#FF6E00" HorizontalAlignment="Right"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Форма карты (заглушка) -->
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Номер банковской карты (заглушка)" FontFamily="Montserrat"
+                       FontSize="13" FontWeight="Bold" Foreground="#144E88" Margin="0,0,0,6"/>
+            <Border BorderBrush="#BEDAF4" BorderThickness="1.5" CornerRadius="8" Background="#FAFAFA" Margin="0,0,0,14">
+                <TextBox x:Name="CardNumberBox" Text="2200 1234 5678 9012" FontFamily="Montserrat"
+                         FontSize="14" Padding="12,9" BorderThickness="0" Background="Transparent"/>
+            </Border>
+
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Срок действия" FontFamily="Montserrat" FontSize="13"
+                               FontWeight="Bold" Foreground="#144E88" Margin="0,0,0,6"/>
+                    <Border BorderBrush="#BEDAF4" BorderThickness="1.5" CornerRadius="8" Background="#FAFAFA">
+                        <TextBox Text="12/28" FontFamily="Montserrat" FontSize="14"
+                                 Padding="12,9" BorderThickness="0" Background="Transparent"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="CVC / CVV" FontFamily="Montserrat" FontSize="13"
+                               FontWeight="Bold" Foreground="#144E88" Margin="0,0,0,6"/>
+                    <Border BorderBrush="#BEDAF4" BorderThickness="1.5" CornerRadius="8" Background="#FAFAFA">
+                        <TextBox Text="777" FontFamily="Montserrat" FontSize="14"
+                                 Padding="12,9" BorderThickness="0" Background="Transparent"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <!-- Кнопки действий -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Click="Cancel_Click" Style="{StaticResource LinkButton}"
+                    Margin="0,0,14,0" Padding="12,8" FontSize="14"/>
+            <Button Content="Оплатить" Click="Pay_Click" Style="{StaticResource PrimaryButton}"
+                    Padding="28,10" FontSize="15" MinWidth="140"/>
+        </StackPanel>
+    </Grid>
+</Window>

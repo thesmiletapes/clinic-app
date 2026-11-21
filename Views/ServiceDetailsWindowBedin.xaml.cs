@@ -6,9 +6,12 @@ namespace ClinicApp.Bedin.WPF.Views;
 
 public partial class ServiceDetailsWindowBedin : Window
 {
+    private int _serviceId;
+
     public ServiceDetailsWindowBedin(int serviceId)
     {
         InitializeComponent();
+        _serviceId = serviceId;
         LoadData(serviceId);
     }
 
@@ -33,11 +36,17 @@ public partial class ServiceDetailsWindowBedin : Window
         }
         catch
         {
-            // сокращение: при сбое загрузки изображения тихо оставляем стандартный плейсхолдер; позже заменим его на полноценный ресурс-плейсхолдер
+            // сокращение: при сбое загрузки изображения тихо оставляем стандартный плейсхолдер
         }
     }
 
     private void Book_Click(object sender, RoutedEventArgs e)
-        => MessageBox.Show($"Запись на услугу «{ServiceName.Text}» будет доступна в разделе «Мои записи» (День 4).",
-            "Запись", MessageBoxButton.OK, MessageBoxImage.Information);
+    {
+        var bookWindow = new BookingWindowBedin(serviceId: _serviceId);
+        if (bookWindow.ShowDialog() == true)
+        {
+            DialogResult = true;
+            Close();
+        }
+    }
 }

@@ -11,31 +11,31 @@
                        Margin="0,0,0,20"/>
 
             <TextBlock Text="ФИО" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="FullNameBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Специальность" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="SpecialtyBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Стаж (лет)" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="ExperienceBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Квалификация" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="QualificationBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,12" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>
 
             <TextBlock Text="Путь к фото" FontFamily="Montserrat" FontSize="13"
-                       FontWeight="SemiBold" Foreground="#144E88"/>
+                       FontWeight="Bold" Foreground="#144E88"/>
             <TextBox x:Name="PhotoBox" FontFamily="Montserrat" FontSize="14"
                      Padding="8,6" Margin="0,4,0,24" BorderBrush="#BEDAF4"
                      BorderThickness="1.5"/>

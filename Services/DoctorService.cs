@@ -48,6 +48,21 @@ public static class DoctorService
         return r.Read() ? ReadOne(r) : null;
     }
 
+    public static Doctor? GetDoctorByServiceId(int serviceId)
+    {
+        using var conn = Db.Open();
+        using var cmd = new NpgsqlCommand(
+            @"SELECT d.id, TRIM(CONCAT(d.last_name, ' ', d.first_name, ' ', COALESCE(d.middle_name, ''))),
+                     d.specialty, COALESCE(d.experience_years, 0), d.qualification, d.photo_path
+              FROM doctors d
+              JOIN doctor_services ds ON d.id = ds.doctor_id
+              WHERE ds.service_id = @sid
+              LIMIT 1", conn);
+        cmd.Parameters.AddWithValue("sid", serviceId);
+        using var r = cmd.ExecuteReader();
+        return r.Read() ? ReadOne(r) : null;
+    }
+
     public static void Insert(string fullName, string specialty, int experience, string qualification, string photo)
     {
         var (last, first, mid) = SplitName(fullName);

@@ -180,12 +180,13 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Кнопка-ссылка -->
+        <!-- Кнопка-ссылка / второстепенные действия (Закрыть, Отмена, Сброс) -->
         <Style x:Key="LinkButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#144E88"/>
             <Setter Property="FontFamily" Value="Montserrat"/>
             <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">

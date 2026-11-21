@@ -10,23 +10,23 @@
                    FontSize="26" FontWeight="Bold" Foreground="#144E88" 
                    HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
-        <TextBlock Text="Фамилия" FontFamily="Montserrat" FontSize="13" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Фамилия" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#144E88"/>
         <TextBox x:Name="TbLastName" FontFamily="Montserrat" FontSize="14" 
                  Padding="8,6" Margin="0,4,0,10" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
-        <TextBlock Text="Имя" FontFamily="Montserrat" FontSize="13" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Имя" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#144E88"/>
         <TextBox x:Name="TbFirstName" FontFamily="Montserrat" FontSize="14" 
                  Padding="8,6" Margin="0,4,0,10" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
-        <TextBlock Text="Email" FontFamily="Montserrat" FontSize="13" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Email" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#144E88"/>
         <TextBox x:Name="TbEmail" FontFamily="Montserrat" FontSize="14" 
                  Padding="8,6" Margin="0,4,0,10" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
-        <TextBlock Text="Логин" FontFamily="Montserrat" FontSize="13" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Логин" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#144E88"/>
         <TextBox x:Name="TbLogin" FontFamily="Montserrat" FontSize="14" 
                  Padding="8,6" Margin="0,4,0,10" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
-        <TextBlock Text="Пароль" FontFamily="Montserrat" FontSize="13" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Пароль" FontFamily="Montserrat" FontSize="13" FontWeight="Bold" Foreground="#144E88"/>
         <PasswordBox x:Name="PbPassword" FontFamily="Montserrat" FontSize="14" 
                      Padding="8,6" Margin="0,4,0,15" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 

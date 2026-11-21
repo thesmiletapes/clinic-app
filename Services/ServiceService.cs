@@ -27,6 +27,22 @@ public static class ServiceService
         return list;
     }
 
+    public static List<Service> GetByDoctorId(int doctorId)
+    {
+        using var conn = Db.Open();
+        using var cmd = new NpgsqlCommand(
+            @"SELECT s.id, s.name, s.description, s.price, s.photo_path, s.duration_min
+              FROM services s
+              JOIN doctor_services ds ON s.id = ds.service_id
+              WHERE ds.doctor_id = @did
+              ORDER BY s.id", conn);
+        cmd.Parameters.AddWithValue("did", doctorId);
+        using var r = cmd.ExecuteReader();
+        var list = new List<Service>();
+        while (r.Read()) list.Add(ReadOne(r));
+        return list.Count > 0 ? list : GetAll();
+    }
+
     public static Service? GetById(int id)
     {
         using var conn = Db.Open();

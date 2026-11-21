@@ -10,11 +10,11 @@
                    FontSize="28" FontWeight="Bold" Foreground="#144E88" 
                    HorizontalAlignment="Center" Margin="0,0,0,30"/>
 
-        <TextBlock Text="Логин" FontFamily="Montserrat" FontSize="14" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Логин" FontFamily="Montserrat" FontSize="14" FontWeight="Bold" Foreground="#144E88"/>
         <TextBox x:Name="LoginTextBox" FontFamily="Montserrat" FontSize="15" 
                  Padding="8" Margin="0,6,0,15" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
-        <TextBlock Text="Пароль" FontFamily="Montserrat" FontSize="14" FontWeight="SemiBold" Foreground="#144E88"/>
+        <TextBlock Text="Пароль" FontFamily="Montserrat" FontSize="14" FontWeight="Bold" Foreground="#144E88"/>
         <PasswordBox x:Name="PasswordBox" FontFamily="Montserrat" FontSize="15" 
                      Padding="8" Margin="0,6,0,25" BorderBrush="#BEDAF4" BorderThickness="1.5"/>
 
