@@ -25,7 +25,6 @@
         </Grid>
 
         <!-- ПАНЕЛЬ ФИЛЬТРАЦИИ (ИЗЮМИНКА) -->
-        <!-- // ИЗЮМИНКА: Фильтр по году с подсветкой выбранного года цветом #FF6E00 -->
         <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="16,12" Margin="0,0,0,20">
             <Border.Effect>
                 <DropShadowEffect Color="#BEDAF4" BlurRadius="10" ShadowDepth="2" Opacity="0.35"/>
@@ -36,14 +35,13 @@
                                FontSize="14" FontWeight="Bold" Foreground="#144E88"
                                VerticalAlignment="Center" Margin="0,0,12,0"/>
 
-                    <!-- Выпадающий список годов с подсветкой #FF6E00 -->
+                    <!-- Выпадающий список годов -->
                     <Border BorderBrush="#BEDAF4" BorderThickness="1.5" CornerRadius="8" Background="#FAFAFA">
                         <ComboBox x:Name="YearFilterCombo" Width="170" Height="34"
                                   FontFamily="Montserrat" FontSize="14" FontWeight="Bold"
                                   Foreground="#FF6E00" BorderThickness="0" Background="Transparent"
                                   VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                   Padding="8,0" SelectionChanged="YearFilter_Changed">
-                            <!-- ИЗЮМИНКА: Стилизация выпадающего списка: выбранный год подсвечен #FF6E00 -->
                             <ComboBox.ItemContainerStyle>
                                 <Style TargetType="ComboBoxItem">
                                     <Setter Property="FontFamily" Value="Montserrat"/>
@@ -80,7 +78,6 @@
         <!-- Список истории приёмов -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <!-- Заглушка, если записей нет -->
                 <Border x:Name="EmptyStateBorder" Background="White" CornerRadius="12" Padding="40"
                         Margin="0,20,0,0" HorizontalAlignment="Center" Visibility="Collapsed">
                     <StackPanel HorizontalAlignment="Center">
@@ -109,7 +106,7 @@
                                             <TextBlock Text="{Binding ServiceName}" FontFamily="Montserrat"
                                                        FontSize="18" FontWeight="Bold" Foreground="#144E88"/>
 
-                                            <!-- Бейдж года (подсветка #FF6E00) -->
+                                            <!-- Бейдж года -->
                                             <Border Background="#FFF2E8" CornerRadius="6" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Year}" FontFamily="Montserrat"
                                                            FontSize="12" FontWeight="Bold" Foreground="#FF6E00"/>

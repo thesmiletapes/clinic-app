@@ -1,13 +1,12 @@
 using System.Windows;
 using System.Windows.Controls;
-using ClinicApp.Bedin.WPF.Models;
 using ClinicApp.Bedin.WPF.Services;
 
 namespace ClinicApp.Bedin.WPF.Views;
 
 public partial class HistoryWindowBedin : Window
 {
-    // ИЗЮМИНКА: Фильтр по году (выпадающий список с подсветкой выбранного года цветом #FF6E00)
+    // ИЗЮМИНКА: Фильтр по году
     private readonly int _patientId;
     private bool _isInitialized;
 
@@ -35,7 +34,7 @@ public partial class HistoryWindowBedin : Window
             }
 
             _isInitialized = true;
-            YearFilterCombo.SelectedIndex = 0; // По умолчанию показываем все годы (триггерит YearFilter_Changed)
+            YearFilterCombo.SelectedIndex = 0;
         }
         catch (Exception ex)
         {
@@ -44,7 +43,7 @@ public partial class HistoryWindowBedin : Window
         }
     }
 
-    // ИЗЮМИНКА: Обработчик смены выбранного года в ComboBox
+    // МОЯ ИЗЮМИНКА: Обработчик смены выбранного года в ComboBox
     private void YearFilter_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (!_isInitialized || YearFilterCombo.SelectedItem == null) return;
@@ -77,13 +76,7 @@ public partial class HistoryWindowBedin : Window
         }
     }
 
-    private void ResetFilter_Click(object sender, RoutedEventArgs e)
-    {
-        YearFilterCombo.SelectedIndex = 0;
-    }
+    private void ResetFilter_Click(object sender, RoutedEventArgs e) => YearFilterCombo.SelectedIndex = 0;
 
-    private void Close_Click(object sender, RoutedEventArgs e)
-    {
-        Close();
-    }
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
 }

@@ -40,7 +40,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Круглое фото врача -->
+                                <!-- Фото врача -->
                                 <Border Grid.Column="0" Width="84" Height="84" CornerRadius="42"
                                         Background="#E8F1FA" VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <Image Source="{Binding FullPhotoPath}" Stretch="UniformToFill" Width="84" Height="84">
